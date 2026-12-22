@@ -1,0 +1,31 @@
+.checkbox {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--space-3);
+  row-gap: var(--space-1);
+}
+
+.box {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.box:disabled,
+.box:disabled + .label {
+  cursor: default;
+}
+
+.label {
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.hint {
+  grid-column: 2;
+  font-size: var(--text-s);
+  color: var(--color-text-2);
+}

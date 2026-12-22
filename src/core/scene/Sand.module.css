@@ -1,0 +1,27 @@
+.grain {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .grain {
+    animation: fall 1.7s infinite;
+  }
+}
+
+/* Drops for the first third of the cycle, then waits for its next turn. */
+@keyframes fall {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.9, 0.6);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(-14px, 94px);
+  }
+  35%,
+  100% {
+    opacity: 0;
+    transform: translate(-14px, 94px);
+  }
+}

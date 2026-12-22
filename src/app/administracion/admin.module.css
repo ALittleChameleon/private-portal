@@ -1,0 +1,368 @@
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.stat {
+  min-width: 9.5rem;
+  padding: var(--space-3) var(--space-4);
+  border-left: 4px solid var(--stat-color);
+  border-radius: var(--radius-field);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.stat dt {
+  font-size: var(--text-xs);
+  color: var(--color-text-2);
+}
+
+.stat dd {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-brand);
+}
+
+.statPrimary {
+  --stat-color: var(--color-primary);
+}
+
+.statAccent {
+  --stat-color: var(--color-accent);
+}
+
+.statYellow {
+  --stat-color: var(--color-accent-yellow);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.search {
+  flex: 1 1 18rem;
+  max-width: 26rem;
+}
+
+.count {
+  font-size: var(--text-s);
+  color: var(--color-text-2);
+}
+
+.empty {
+  padding: var(--space-6) var(--space-5);
+  color: var(--color-text-2);
+}
+
+/* Header and rows share the columns: name, user, roles and the arrow. */
+.table {
+  --columns: minmax(14rem, 2fr) minmax(9rem, 1fr) minmax(14rem, 3fr) 1.25rem;
+
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.header,
+.row {
+  display: grid;
+  grid-template-columns: var(--columns);
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-5);
+}
+
+.header {
+  background: var(--color-brand);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-inverse);
+}
+
+li + li .row {
+  border-top: 1px solid var(--color-border);
+}
+
+.row {
+  position: relative;
+  width: 100%;
+  min-height: 4rem;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+/* A bar in the primary color marks the row under the pointer. */
+.row::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--color-primary);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.row:hover {
+  background: var(--color-surface-2);
+}
+
+.row:hover::before {
+  opacity: 1;
+}
+
+.row:focus-visible {
+  outline-offset: -3px;
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.you {
+  font-weight: 400;
+  color: var(--color-text-2);
+}
+
+.username {
+  font-size: var(--text-s);
+  color: var(--color-text-2);
+  overflow-wrap: anywhere;
+}
+
+.rolesCell {
+  min-width: 0;
+}
+
+.roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* One tag per module: a dot in the module's color, then name and level. */
+.role,
+.fullAccess {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border-radius: 999px;
+  font-size: var(--text-s);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.role {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-2);
+}
+
+.role::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--module-color);
+}
+
+.roleModule {
+  color: var(--color-text-2);
+  font-weight: 400;
+}
+
+.roleModule::after {
+  content: " ·";
+}
+
+.fullAccess {
+  justify-self: start;
+  background: var(--color-brand);
+  color: var(--color-text-inverse);
+}
+
+.none {
+  font-size: var(--text-s);
+  color: var(--color-text-2);
+}
+
+.chevron {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: var(--color-field-border);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke var(--transition), translate var(--transition);
+}
+
+.row:hover .chevron {
+  stroke: var(--color-primary);
+  translate: 2px 0;
+}
+
+/* User window */
+.editor {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.section {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.sectionTitle {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.profile {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(12rem, 1fr);
+  align-items: end;
+  gap: var(--space-4);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-field);
+  background: var(--color-surface-2);
+}
+
+.facts dt {
+  font-size: var(--text-xs);
+  color: var(--color-text-2);
+}
+
+.facts dd {
+  font-size: var(--text-s);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.modules {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-field);
+}
+
+.module {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 14rem;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-left: 4px solid var(--module-color);
+}
+
+.module + .module {
+  border-top: 1px solid var(--color-border);
+}
+
+.moduleName {
+  font-weight: 600;
+}
+
+.moduleDescription {
+  font-size: var(--text-s);
+  color: var(--color-text-2);
+}
+
+.adminOption {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-field);
+  background: var(--color-brand-soft);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+@media (max-width: 52rem) {
+  .header {
+    display: none;
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr) 1.25rem;
+    gap: var(--space-2);
+    padding: var(--space-4);
+  }
+
+  .person {
+    grid-column: 1;
+  }
+
+  .username,
+  .rolesCell {
+    grid-column: 1;
+  }
+
+  .stats {
+    display: grid;
+    width: 100%;
+    gap: var(--space-2);
+  }
+
+  .stat {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    min-width: 0;
+    padding: var(--space-2) var(--space-4);
+  }
+
+  .stat dt {
+    font-size: var(--text-s);
+  }
+
+  .stat dd {
+    font-size: var(--text-l);
+  }
+
+  .chevron {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .profile,
+  .module {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

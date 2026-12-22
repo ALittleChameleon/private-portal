@@ -1,0 +1,16 @@
+.notice {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-field);
+  font-size: var(--text-s);
+  font-weight: 500;
+}
+
+.critical {
+  background: var(--color-critical-soft);
+  color: var(--color-critical);
+}
+
+.info {
+  background: var(--color-info-soft);
+  color: var(--color-brand);
+}

@@ -1,0 +1,151 @@
+/*
+ * Design tokens of Portal Río Loa.
+ * This is the only place where colors, type, spacing and radii are defined:
+ * components use var(--...) and never raw values.
+ */
+:root {
+  /* Brand */
+  --color-brand: #053b3d;
+  --color-primary: #08777f;
+  --color-primary-strong: #066068;
+  --color-accent: #009fc5; /* details only, never text */
+  --color-link: #007a9e;
+  --color-brand-soft: #e2f3f6;
+  --color-accent-yellow: #fab516; /* always with dark text */
+
+  /* Neutrals */
+  --color-background: #f4f7f7;
+  --color-surface: #ffffff;
+  --color-surface-2: #f7fafa;
+  --color-backdrop: rgb(5 59 61 / 0.5);
+  --color-text: #1f1f1f;
+  --color-text-2: #5c6466;
+  --color-text-inverse: #ffffff;
+  --color-border: #dfe6e7;
+  --color-field-border: #7f8c8e; /* 3:1 on white */
+
+  /* States (always paired with text or an icon) */
+  --color-critical: #c0272d;
+  --color-critical-soft: #fde4e4;
+  --color-info-soft: #e2f3f6;
+  --color-success: #1d6b3a;
+  --color-success-soft: #e0f3e6;
+  --color-warning: #7a4d00;
+  --color-warning-soft: #fdf0cf;
+
+  /* Module identity: tile background and text */
+  --module-maintenance: var(--color-primary);
+  --module-maintenance-text: var(--color-text-inverse);
+  --module-services: var(--color-link);
+  --module-services-text: var(--color-text-inverse);
+  --module-services-tank: var(--color-brand); /* keeps the sweeper visible on blue */
+  --module-commercial: var(--color-accent-yellow);
+  --module-commercial-text: var(--color-text);
+  --module-safety: var(--color-brand);
+  --module-safety-text: var(--color-text-inverse);
+
+  /* Animated scene and illustrations */
+  --scene-background: var(--color-brand-soft);
+  --scene-road: #053b3d;
+  --scene-sand: #d9b779;
+  --scene-sand-shade: #b98f4e;
+  --scene-cycle: 56s;
+  --illustration-cone: #ee7434;
+  --machine-body: #fab516;
+  --machine-shade: #d28e05;
+  --machine-cabin: #ffffff;
+  --machine-tank: #08777f;
+  --machine-glass: #bfe6f0;
+  --machine-wheel: #1f2b2c;
+  --machine-rim: #dfe6e7;
+
+  /* Type */
+  --font-base: var(--font-poppins), "Segoe UI", system-ui, sans-serif;
+  --text-s: 0.875rem;
+  --text-m: 1rem;
+  --text-l: 1.25rem;
+  --text-xs: 0.75rem;
+  --text-xl: 1.625rem;
+  --text-title: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --page-margin: clamp(1.25rem, 5vw, 5rem);
+  --content-width: 80rem;
+
+  /* Shape */
+  --radius-field: 0.5rem;
+  --radius-panel: 1rem;
+  --control-height: 3rem;
+  --shadow-panel: 0 1.25rem 3rem -1.5rem rgb(5 59 61 / 0.35);
+  --shadow-card: 0 1px 2px rgb(5 59 61 / 0.06), 0 0.75rem 2rem -1.25rem rgb(5 59 61 / 0.3);
+  --header-height: 4.5rem;
+  --focus-ring: 3px solid var(--color-accent);
+  --transition: 160ms ease-out;
+
+  /* Stacking */
+  --layer-header: 10;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+body {
+  min-height: 100dvh;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-base);
+  font-size: var(--text-m);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--color-link);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+  }
+}

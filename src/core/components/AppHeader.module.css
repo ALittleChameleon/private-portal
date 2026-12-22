@@ -1,0 +1,48 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: var(--layer-header);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  /* Lines up with the page content, which is centered up to its maximum width. */
+  padding: var(--space-2)
+    calc(max(0px, (100% - var(--content-width)) / 2) + var(--page-margin));
+  border-bottom: 3px solid var(--color-accent);
+  background: var(--color-brand);
+  color: var(--color-text-inverse);
+}
+
+.home {
+  display: block;
+  margin-left: calc(-1 * var(--space-4)); /* the file has its own inner margin */
+}
+
+.logo {
+  display: block;
+  width: 12.5rem;
+  height: auto;
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.account a {
+  color: inherit;
+  font-weight: 600;
+}
+
+.name {
+  margin-right: var(--space-3);
+  font-size: var(--text-s);
+}
+
+@media (max-width: 36rem) {
+  .name {
+    display: none;
+  }
+}

@@ -1,0 +1,26 @@
+@media (prefers-reduced-motion: no-preference) {
+  .wheel {
+    animation: spin var(--wheel-spin, 0s) linear infinite;
+  }
+
+  .brush {
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+    animation: sweep var(--brush-swing, 0s) ease-in-out infinite alternate;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sweep {
+  from {
+    transform: skewX(-7deg);
+  }
+  to {
+    transform: skewX(7deg);
+  }
+}
