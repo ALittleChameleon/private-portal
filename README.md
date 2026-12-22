@@ -34,7 +34,7 @@ Usuarios de prueba, todos con la clave `rioloa-local` (definidos en `supabase/se
 
 El código no cambia: en Vercel se definen las variables de `.env.example` con los
 valores del proyecto de Supabase correspondiente (pruebas o producción).
-Antes de publicar se aplican las migraciones con `npx supabase db push`.
+Antes de publicar se aplican las migraciones con `npx supabase db push --remote`.
 `supabase/config.jsonc` y `seed.sql` solo afectan al ambiente local; en el panel del
 proyecto real hay que repetir sus ajustes de Auth (registro público desactivado y
 contraseña de 8 caracteres o más).

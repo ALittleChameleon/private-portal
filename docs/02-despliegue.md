@@ -11,6 +11,9 @@ de entorno**. Ver `.env.example`.
 | Pruebas | Vistas previas de Vercel (una por pull request) | Proyecto de Supabase de pruebas |
 | Producción | portal.rioloa.cl (rama `main`) | Proyecto de Supabase de producción |
 
+Los proyectos de Supabase van en São Paulo (`sa-east-1`) y las funciones de Vercel también
+(`gru1`, en `vercel.json`), para que el portal quede junto a su base.
+
 ## Qué se sube a GitHub
 
 Todo lo del repositorio, incluida la carpeta `supabase/` (migraciones y
@@ -30,7 +33,7 @@ En *Vercel → Project → Settings → Environment Variables*, una vez por ambi
 | `SUPABASE_URL` | Project Settings → API → Project URL |
 | `SUPABASE_PUBLISHABLE_KEY` | Project Settings → API Keys → Publishable key (`sb_publishable_...`) |
 | `SUPABASE_SECRET_KEY` | Project Settings → API Keys → Secret key (`sb_secret_...`). **Acceso total: nunca en el código ni en el navegador** |
-| `DATABASE_URL` | Connect → **Transaction pooler** (puerto 6543). No usar la conexión directa: cada función de Vercel abre su propia conexión |
+| `DATABASE_URL` | Connect → **Transaction pooler** (puerto 6543). No usar la conexión directa: cada función de Vercel abre su propia conexión. Reemplazar `[YOUR-PASSWORD]` y agregar `?sslmode=require` al final, para que viaje cifrada |
 | `USERS_EMAIL_DOMAIN` | Siempre `usuarios.rioloa.cl` |
 
 Las variables `DEERE_*` de las máquinas John Deere se explican en
@@ -53,11 +56,20 @@ npx supabase login
 npx supabase link --project-ref <id-del-proyecto>
 ```
 
+Revisar qué se aplicaría, sin cambiar nada:
+
 ```bash
-npx supabase db push
+npx supabase db push --remote --dry-run
 ```
 
-`db push` solo aplica las migraciones que el proyecto aún no tiene. **No** uses
+Aplicarlo:
+
+```bash
+npx supabase db push --remote
+```
+
+**Sin `--remote` el comando actúa sobre la base local**, aunque el proyecto esté
+vinculado. `db push` solo aplica las migraciones que el proyecto aún no tiene. **No** uses
 `--include-seed`. Repetir para el proyecto de pruebas y el de producción.
 
 ## Ajustes de Auth en el panel de Supabase
